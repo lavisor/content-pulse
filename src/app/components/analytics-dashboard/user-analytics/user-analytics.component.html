@@ -1,0 +1,152 @@
+<div class="user-analytics-container" *ngIf="summary">
+  <div class="header">
+    <button mat-icon-button (click)="goBack()" aria-label="Go back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Analytics for {{ token }}</h1>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>schedule</mat-icon>
+        <div class="card-content">
+          <span class="card-label">Total Time Spent</span>
+          <span class="card-value">{{ formatTime(summary.totalTimeSpent) }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>description</mat-icon>
+        <div class="card-content">
+          <span class="card-label">Pages Viewed</span>
+          <span class="card-value">{{ summary.pagesViewed.size }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>folder</mat-icon>
+        <div class="card-content">
+          <span class="card-label">Total Sessions</span>
+          <span class="card-value">{{ summary.totalSessions }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>vertical_align_bottom</mat-icon>
+        <div class="card-content">
+          <span class="card-label">Max Scroll Depth</span>
+          <span class="card-value">{{ summary.maxScrollDepth }}%</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Time Per Page Chart -->
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Time Spent Per Page</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-container" *ngIf="pageAnalytics.length > 0; else noPages">
+        <div class="bar-chart">
+          <div class="bar-item" *ngFor="let page of pageAnalytics">
+            <div class="bar-label">Page {{ page.pageNumber }}</div>
+            <div class="bar-wrapper">
+              <div class="bar" [style.width.%]="getBarWidth(page.timeSpent)">
+                <span class="bar-value">{{ formatTime(page.timeSpent) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ng-template #noPages>
+        <p class="no-data-message">No page data available</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Page View Frequency Chart -->
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Page View Frequency</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-container" *ngIf="pageAnalytics.length > 0">
+        <div class="bar-chart">
+          <div class="bar-item" *ngFor="let page of pageAnalytics">
+            <div class="bar-label">Page {{ page.pageNumber }}</div>
+            <div class="bar-wrapper">
+              <div class="bar frequency" [style.width.%]="getViewCountBarWidth(page.viewCount)">
+                <span class="bar-value">{{ page.viewCount }} view(s)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Sessions Timeline -->
+  <mat-card class="sessions-card">
+    <mat-card-header>
+      <mat-card-title>Session History</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="sessions-list" *ngIf="sessions.length > 0">
+        <mat-expansion-panel *ngFor="let session of sessions">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>event</mat-icon>
+              {{ formatDate(session.timestamp) }}
+            </mat-panel-title>
+            <mat-panel-description>
+              Duration: {{ formatTime(session.duration) }} | Pages: {{ session.pagesViewed.length }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          
+          <div class="session-details">
+            <div class="detail-row">
+              <span class="detail-label">Session ID:</span>
+              <span class="detail-value">{{ session.sessionId }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">PDF URL:</span>
+              <span class="detail-value url">{{ session.pdfUrl }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Duration:</span>
+              <span class="detail-value">{{ formatTime(session.duration) }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Pages Viewed:</span>
+              <span class="detail-value">{{ session.pagesViewed.join(', ') }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Max Scroll Depth:</span>
+              <span class="detail-value">{{ session.maxScrollDepth }}%</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Event Count:</span>
+              <span class="detail-value">{{ session.eventCount }}</span>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="no-data-container" *ngIf="!summary">
+  <mat-icon>error_outline</mat-icon>
+  <h2>No Analytics Data</h2>
+  <p>Unable to load analytics for this user.</p>
+  <button mat-raised-button color="primary" (click)="goBack()">Go Back</button>
+</div>

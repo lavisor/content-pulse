@@ -1,0 +1,31 @@
+<div class="pdf-viewer-container">
+  <!-- Toolbar -->
+  <app-toolbar
+    *ngIf="!isLoading && !errorMessage"
+    [documentTitle]="documentTitle"
+    [currentPage]="currentPage"
+    [totalPages]="numPages"
+    (download)="onDownload()"
+  ></app-toolbar>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Loading PDF... {{ loadingProgress | number:'1.0-0' }}%</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="errorMessage">
+    <div class="error-icon">⚠️</div>
+    <h2>Error Loading PDF</h2>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <!-- PDF Pages -->
+  <div class="pages-container" *ngIf="!isLoading && !errorMessage">
+    <div class="page-container" *ngFor="let pageNum of pages">
+      <div class="page-number">Page {{ pageNum }}</div>
+      <canvas #pageCanvas></canvas>
+    </div>
+  </div>
+</div>
