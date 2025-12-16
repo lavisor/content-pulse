@@ -29,6 +29,7 @@ export class UserAnalyticsComponent implements OnInit {
   summary: AnalyticsSummary | null = null;
   sessions: SessionSummary[] = [];
   pageAnalytics: PageAnalytics[] = [];
+  pdfUrl: string = '';
   
   displayedColumns: string[] = ['sessionId', 'timestamp', 'duration', 'pagesViewed', 'maxScrollDepth', 'eventCount'];
 
@@ -51,8 +52,20 @@ export class UserAnalyticsComponent implements OnInit {
       this.summary = data.summary;
       this.sessions = data.sessions;
       this.pageAnalytics = data.pageAnalytics;
+      // Get PDF URL from the most recent session
+      if (this.sessions.length > 0) {
+        this.pdfUrl = this.sessions[0].pdfUrl;
+      }
     } else {
       this.router.navigate(['/analytics']);
+    }
+  }
+
+  viewPdf(): void {
+    if (this.pdfUrl) {
+      // Open PDF in a new window with the viewer
+      const viewerUrl = `/viewer?pdf=${encodeURIComponent(this.pdfUrl)}&token=${encodeURIComponent(this.token)}`;
+      window.open(viewerUrl, '_blank');
     }
   }
 

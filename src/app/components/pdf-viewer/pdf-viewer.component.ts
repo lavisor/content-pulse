@@ -84,6 +84,10 @@ export class PdfViewerComponent implements OnInit, OnDestroy, AfterViewInit {
       }),
       this.pdfLoaderService.documentTitle$.subscribe(title => {
         this.documentTitle = title;
+        if (this.currentSession) {
+          this.currentSession.pdfTitle = title;
+          this.saveSession();
+        }
       }),
       this.pdfLoaderService.loadingProgress$.subscribe(progress => {
         this.loadingProgress = progress;
@@ -117,6 +121,7 @@ export class PdfViewerComponent implements OnInit, OnDestroy, AfterViewInit {
       sessionId: this.sessionId,
       timestamp: Date.now(),
       pdfUrl: this.pdfUrl,
+      pdfTitle: '',
       token: this.token,
       toEmail: this.toEmail,
       subject: this.subject,

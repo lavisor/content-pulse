@@ -29,12 +29,15 @@ export class StorageService {
       };
     }
     
-    // Update toEmail and subject if they exist in the new session
+    // Update toEmail, subject, and pdfTitle if they exist in the new session
     if (session.toEmail) {
       data[key].toEmail = session.toEmail;
     }
     if (session.subject) {
       data[key].subject = session.subject;
+    }
+    if (session.pdfTitle) {
+      data[key].pdfTitle = session.pdfTitle;
     }
     
     // Check if session already exists, update it; otherwise add new
@@ -128,6 +131,7 @@ export class StorageService {
       token: userData.token,
       toEmail: userData.toEmail,
       subject: userData.subject,
+      pdfTitle: userData.pdfTitle,
       lastVisited,
       totalSessions: userData.sessions.length,
       totalTimeSpent,
@@ -164,6 +168,7 @@ export class StorageService {
       sessionId: session.sessionId,
       timestamp: session.timestamp,
       pdfUrl: session.pdfUrl,
+      pdfTitle: session.pdfTitle,
       duration,
       pagesViewed: pagesViewed.sort((a, b) => a - b),
       maxScrollDepth,

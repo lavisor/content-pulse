@@ -4,6 +4,7 @@ export interface UserSession {
   sessionId: string;
   timestamp: number;
   pdfUrl: string;
+  pdfTitle?: string;
   token: string;
   toEmail?: string;
   subject?: string;
@@ -14,6 +15,7 @@ export interface UserSessionData {
   token: string;
   toEmail?: string;
   subject?: string;
+  pdfTitle?: string;
   sessions: UserSession[];
 }
 

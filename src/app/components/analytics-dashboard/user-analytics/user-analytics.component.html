@@ -1,9 +1,15 @@
 <div class="user-analytics-container" *ngIf="summary">
   <div class="header">
-    <button mat-icon-button (click)="goBack()" aria-label="Go back">
-      <mat-icon>arrow_back</mat-icon>
+    <div class="header-left">
+      <button mat-icon-button (click)="goBack()" aria-label="Go back">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Analytics for {{ token }}</h1>
+    </div>
+    <button mat-raised-button color="primary" (click)="viewPdf()" *ngIf="pdfUrl" aria-label="View PDF">
+      <mat-icon>picture_as_pdf</mat-icon>
+      View PDF
     </button>
-    <h1>Analytics for {{ token }}</h1>
   </div>
 
   <!-- Summary Cards -->

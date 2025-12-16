@@ -7,13 +7,25 @@
 .header {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: space-between;
   margin-bottom: 2rem;
-  
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
   h1 {
     margin: 0;
-    font-size: 2rem;
-    color: #333;
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+
+  button[mat-raised-button] {
+    mat-icon {
+      margin-right: 0.5rem;
+    }
   }
 }
 

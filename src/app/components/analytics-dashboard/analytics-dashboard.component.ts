@@ -17,7 +17,7 @@ import { AnalyticsSummary } from '../../models/analytics-summary.model';
 })
 export class AnalyticsDashboardComponent implements OnInit {
   users: AnalyticsSummary[] = [];
-  displayedColumns: string[] = ['toEmail', 'subject', 'totalSessions', 'lastVisited', 'maxScrollDepth', 'actions'];
+  displayedColumns: string[] = ['toEmail', 'pdfTitle', 'subject', 'totalSessions', 'lastVisited', 'maxScrollDepth', 'actions'];
   
   constructor(
     private storageService: StorageService,
